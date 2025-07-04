@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface GroupRepository extends JpaRepository<GroupEntity, Integer> {
 
@@ -17,4 +19,6 @@ public interface GroupRepository extends JpaRepository<GroupEntity, Integer> {
 
     @Query(value = "SELECT g.url FROM chat_group g WHERE g.id = :id", nativeQuery = true)
     String getGroupUrlById(@Param(value = "id") Integer id);
+
+    Optional<GroupEntity> findByUrl(String url);
 }

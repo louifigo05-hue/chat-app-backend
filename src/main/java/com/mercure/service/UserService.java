@@ -53,9 +53,7 @@ public class UserService {
     }
 
     @Transactional
-    public void save(UserEntity userEntity) {
-        userRepository.save(userEntity);
-    }
+
 
     public List<GroupMemberDTO> fetchAllUsers(int[] ids) {
         List<GroupMemberDTO> toSend = new ArrayList<>();
@@ -134,5 +132,14 @@ public class UserService {
     public UserDTO getUserInformation(String username) {
         UserEntity userEntity = findByNameOrEmail(username, username);
         return userMapper.toUserDTO(userEntity);
+    }
+
+    public UserEntity save(UserEntity user) {
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        return userRepository.save(user);
+    }
+
+    public boolean existsByEmail(String email) {
+        return userRepository.existsByEmail(email);
     }
 }

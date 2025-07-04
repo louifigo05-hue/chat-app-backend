@@ -65,4 +65,5 @@ public class UserMapper {
         String val = groupUrl.isPresent() ? groupUrl.get().getUrl() : "";
         return new AuthUserDTO(userEntity.getId(), userEntity.getFirstName(), val, userEntity.getWsToken());
     }
+
 }

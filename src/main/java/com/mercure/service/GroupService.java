@@ -1,8 +1,12 @@
 package com.mercure.service;
 
 import com.mercure.dto.GroupMemberDTO;
+import com.mercure.dto.UserDTO;
 import com.mercure.entity.*;
+import com.mercure.mapper.UserMapper;
 import com.mercure.repository.GroupRepository;
+import com.mercure.repository.GroupUserJoinRepository;
+import com.mercure.repository.GroupUserRepository;
 import com.mercure.utils.GroupTypeEnum;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class GroupService {
@@ -24,6 +29,14 @@ public class GroupService {
 
     @Autowired
     private GroupUserJoinService groupUserJoinService;
+
+    @Autowired
+    private GroupUserRepository groupUserRepository;
+
+    @Autowired
+    private UserMapper userMapper;
+    
+    
 
     public int findGroupByUrl(String url) {
         return groupRepository.findGroupByUrl(url);
@@ -110,5 +123,16 @@ public class GroupService {
         groupUserJoinService.save(groupUser1);
         groupUserJoinService.save(groupUser2);
 
+    }
+    public List<UserDTO> getUsersByGroupUrl(String groupUrl) {
+        GroupEntity group = groupRepository.findByUrl(groupUrl)
+                .orElseThrow(() -> new RuntimeException("Group not found"));
+
+        // Now this will work
+        List<GroupUser> groupUsers = groupUserRepository.findByGroupMapping(group);
+
+        return groupUsers.stream()
+                .map(gu -> userMapper.toUserDTO(gu.getUser()))
+                .collect(Collectors.toList());
     }
 }

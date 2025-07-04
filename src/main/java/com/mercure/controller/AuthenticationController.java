@@ -1,10 +1,11 @@
 package com.mercure.controller;
 
-import com.mercure.dto.AuthUserDTO;
-import com.mercure.dto.JwtDTO;
-import com.mercure.dto.LightUserDTO;
-import com.mercure.dto.UserDTO;
+import com.mercure.dto.*;
 import com.mercure.entity.GroupEntity;
+import com.mercure.repository.GroupRepository;
+import com.mercure.repository.GroupUserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
 import com.mercure.entity.GroupUser;
 import com.mercure.entity.UserEntity;
 import com.mercure.mapper.UserMapper;
@@ -29,6 +30,8 @@ import org.springframework.web.util.WebUtils;
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping(value = "/api")
@@ -52,6 +55,12 @@ public class AuthenticationController {
 
     @Autowired
     private GroupService groupService;
+
+    @Autowired
+    private GroupRepository groupRepository;
+
+    @Autowired
+    private GroupUserRepository groupUserRepository;
 
     @PostMapping(value = "/auth")
     public AuthUserDTO createAuthenticationToken(@RequestBody JwtDTO authenticationRequest, HttpServletResponse response) throws Exception {
@@ -118,5 +127,39 @@ public class AuthenticationController {
             user = userService.findByNameOrEmail(username, username);
         }
         return user;
+    }
+    @PostMapping("/user/register")
+    public ResponseEntity<?> registerUser(@RequestBody UserRegistrationDTO dto) {
+        if(userService.existsByEmail(dto.getEmail())) {
+            return ResponseEntity.badRequest().body("Email already exists");
+        }
+
+        UserEntity user = new UserEntity();
+        user.setFirstName(dto.getFirstname());
+        user.setLastName(dto.getLastname());
+        user.setMail(dto.getEmail());
+        user.setPassword(dto.getPassword()); // Will be encoded in service
+
+        UserEntity savedUser = userService.save(user);
+        return ResponseEntity.ok(savedUser);
+    }
+
+    @GetMapping("/users/group/{url}")
+    public List<UserDTO> getGroupUsers(@PathVariable String url) {
+        return groupService.getUsersByGroupUrl(url);
+    }
+
+    public List<UserDTO> getUsersByGroupUrl(String groupUrl) {
+        // 1. Find the group by URL
+        GroupEntity group = groupRepository.findByUrl(groupUrl)
+                .orElseThrow(() -> new RuntimeException("Group not found"));
+
+        // 2. Get all group-user mappings for this group
+        List<GroupUser> groupUsers = groupUserRepository.findByGroupMapping(group);
+
+        // 3. Convert to UserDTO list
+        return groupUsers.stream()
+                .map(groupUser -> userMapper.toUserDTO(groupUser.getUser()))
+                .collect(Collectors.toList());
     }
 }

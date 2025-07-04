@@ -31,4 +31,6 @@ public interface UserRepository extends JpaRepository<UserEntity, Integer> {
     int countAllByFirstNameOrMail(String firstName, String mail);
 
     int countAllByShortUrl(String shortUrl);
+
+    boolean existsByEmail(String email);
 }

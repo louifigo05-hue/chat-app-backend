@@ -1,5 +1,6 @@
 package com.mercure.repository;
 
+import com.mercure.entity.GroupEntity;
 import com.mercure.entity.GroupRoleKey;
 import com.mercure.entity.GroupUser;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -17,4 +18,6 @@ public interface GroupUserJoinRepository extends JpaRepository<GroupUser, GroupR
 
     @Query(value = "SELECT g.user_id FROM group_user g WHERE g.group_id = :groupId", nativeQuery = true)
     List<Integer> getUsersIdInGroup(@Param("groupId") int groupId);
+
+    List<GroupUser> findByGroupMapping(GroupEntity group);
 }
