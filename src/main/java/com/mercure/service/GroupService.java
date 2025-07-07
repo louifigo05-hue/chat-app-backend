@@ -50,6 +50,7 @@ public class GroupService {
         return groupRepository.getGroupUrlById(id);
     }
 
+
     public GroupMemberDTO addUserToConversation(int userId, int groupId) {
         Optional<GroupEntity> groupEntity = groupRepository.findById(groupId);
         if (groupEntity.isPresent() && groupEntity.orElse(null).getGroupTypeEnum().equals(GroupTypeEnum.SINGLE)) {

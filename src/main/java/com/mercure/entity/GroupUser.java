@@ -13,6 +13,7 @@ public class GroupUser implements Serializable {
     private int groupId;
 
     @Id
+    @Column(name = "user_id")
     private int userId;
 
     @ManyToOne
@@ -28,6 +29,9 @@ public class GroupUser implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private UserEntity user;
+
+
+
 
     public UserEntity getUser() {
         return this.user;

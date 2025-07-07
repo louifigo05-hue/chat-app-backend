@@ -21,4 +21,5 @@ public interface GroupRepository extends JpaRepository<GroupEntity, Integer> {
     String getGroupUrlById(@Param(value = "id") Integer id);
 
     Optional<GroupEntity> findByUrl(String url);
+
 }
