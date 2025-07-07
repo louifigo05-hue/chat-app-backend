@@ -128,7 +128,7 @@ public class AuthenticationController {
         }
         return user;
     }
-    @PostMapping("/user/register")
+    @PostMapping("/api/auth/register")
     public ResponseEntity<?> registerUser(@RequestBody UserRegistrationDTO dto) {
         if(userService.existsByEmail(dto.getEmail())) {
             return ResponseEntity.badRequest().body("Email already exists");

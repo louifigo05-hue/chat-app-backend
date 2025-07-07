@@ -11,7 +11,8 @@ import java.util.List;
 @Repository
 public interface UserRepository extends JpaRepository<UserEntity, Integer> {
 
-    UserEntity getUserByFirstNameOrMail(String firstName, String mail);
+    // Changed from getUserByFirstNameOrMail to getUserByFirstNameOrEmail
+    UserEntity getUserByFirstNameOrEmail(String firstName, String email);
 
     @Query(value = "SELECT u.firstname, u.lastname FROM user u WHERE u.id = :userId", nativeQuery = true)
     String getUsernameByUserId(@Param(value = "userId") int id);
@@ -28,7 +29,8 @@ public interface UserRepository extends JpaRepository<UserEntity, Integer> {
     @Query(value = "SELECT * FROM user u WHERE u.id NOT IN :ids", nativeQuery = true)
     List<UserEntity> getAllUsersNotAlreadyInConversation(@Param(value = "ids") int[] ids);
 
-    int countAllByFirstNameOrMail(String firstName, String mail);
+    // Changed from countAllByFirstNameOrMail to countAllByFirstNameOrEmail
+    int countAllByFirstNameOrEmail(String firstName, String email);
 
     int countAllByShortUrl(String shortUrl);
 

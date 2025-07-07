@@ -71,7 +71,7 @@ public class UserService {
     }
 
     public UserEntity findByNameOrEmail(String str0, String str1) {
-        return userRepository.getUserByFirstNameOrMail(str0, str1);
+        return userRepository.getUserByFirstNameOrEmail(str0, str1);
     }
 
     public boolean checkIfUserIsAdmin(int userId, int groupIdToCheck) {
@@ -118,7 +118,7 @@ public class UserService {
     }
 
     public boolean checkIfUserNameOrMailAlreadyUsed(String firstName, String mail) {
-        return userRepository.countAllByFirstNameOrMail(firstName, mail) > 0;
+        return userRepository.countAllByFirstNameOrEmail(firstName, mail) > 0;
     }
 
 

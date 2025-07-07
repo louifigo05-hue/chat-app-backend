@@ -51,22 +51,23 @@ public class UserEntity implements UserDetails, Serializable {
     private String shortUrl;
 
     @Column(name = "email")
-    private String mail;
-
+    private String email;
     @Column(name = "account_non_expired")
-    private boolean accountNonExpired;
+    private boolean accountNonExpired=true;
 
     @Column(name = "account_non_locked")
-    private boolean accountNonLocked;
+    private boolean accountNonLocked=true;
 
     @Column(name = "credentials_non_expired")
-    private boolean credentialsNonExpired;
+    private boolean credentialsNonExpired=true;
 
     @Column(name = "enabled")
-    private boolean enabled;
+    private boolean enabled=true;
 
     @Column(name = "role_id")
     private int role;
+
+
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -180,11 +181,11 @@ public class UserEntity implements UserDetails, Serializable {
     }
 
     public String getMail() {
-        return mail;
+        return email;
     }
 
     public void setMail(String mail) {
-        this.mail = mail;
+        this.email = mail;
     }
 
     public void setAccountNonExpired(boolean accountNonExpired) {
