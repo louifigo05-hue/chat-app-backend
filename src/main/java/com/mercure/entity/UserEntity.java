@@ -52,20 +52,22 @@ public class UserEntity implements UserDetails, Serializable {
 
     @Column(name = "email")
     private String email;
+
+
     @Column(name = "account_non_expired")
-    private boolean accountNonExpired=true;
+    private Boolean accountNonExpired;
 
     @Column(name = "account_non_locked")
-    private boolean accountNonLocked=true;
+    private Boolean accountNonLocked;
 
     @Column(name = "credentials_non_expired")
-    private boolean credentialsNonExpired=true;
+    private Boolean credentialsNonExpired;
 
     @Column(name = "enabled")
-    private boolean enabled=true;
+    private Boolean enabled;
 
     @Column(name = "role_id")
-    private int role;
+    private Integer role;
 
 
 
