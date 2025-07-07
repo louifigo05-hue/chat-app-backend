@@ -19,28 +19,26 @@ public class GroupUser implements Serializable {
     @ManyToOne
     @MapsId("groupId")
     @JoinColumn(name = "group_id")
-    GroupEntity groupMapping;
+    private GroupEntity groupMapping;
 
     @ManyToOne
     @MapsId("userId")
     @JoinColumn(name = "user_id")
-    UserEntity userMapping;
+    private UserEntity userMapping;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", insertable = false, updatable = false)
     private UserEntity user;
 
-
-
+    private int role;
 
     public UserEntity getUser() {
         return this.user;
     }
+
     public void setUser(UserEntity user) {
         this.user = user;
     }
-
-    private int role;
 
     public int getGroupId() {
         return groupId;
