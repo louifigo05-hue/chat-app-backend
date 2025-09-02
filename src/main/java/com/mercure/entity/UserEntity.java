@@ -53,23 +53,20 @@ public class UserEntity implements UserDetails, Serializable {
     @Column(name = "email")
     private String email;
 
-
     @Column(name = "account_non_expired")
-    private Boolean accountNonExpired;
+    private Boolean accountNonExpired = true;
 
     @Column(name = "account_non_locked")
-    private Boolean accountNonLocked;
+    private Boolean accountNonLocked = true;
 
     @Column(name = "credentials_non_expired")
-    private Boolean credentialsNonExpired;
+    private Boolean credentialsNonExpired = true;
 
     @Column(name = "enabled")
-    private Boolean enabled;
+    private Boolean enabled = true;
 
     @Column(name = "role_id")
-    private Integer role;
-
-
+    private Integer role = 1;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -88,22 +85,22 @@ public class UserEntity implements UserDetails, Serializable {
 
     @Override
     public boolean isAccountNonExpired() {
-        return accountNonExpired;
+        return accountNonExpired != null ? accountNonExpired : true;
     }
 
     @Override
     public boolean isAccountNonLocked() {
-        return accountNonLocked;
+        return accountNonLocked != null ? accountNonLocked : true;
     }
 
     @Override
     public boolean isCredentialsNonExpired() {
-        return credentialsNonExpired;
+        return credentialsNonExpired != null ? credentialsNonExpired : true;
     }
 
     @Override
     public boolean isEnabled() {
-        return enabled;
+        return enabled != null ? enabled : true;
     }
 
     public int getId() {
@@ -190,24 +187,24 @@ public class UserEntity implements UserDetails, Serializable {
         this.email = mail;
     }
 
-    public void setAccountNonExpired(boolean accountNonExpired) {
+    public void setAccountNonExpired(Boolean accountNonExpired) {
         this.accountNonExpired = accountNonExpired;
     }
 
-    public void setAccountNonLocked(boolean accountNonLocked) {
+    public void setAccountNonLocked(Boolean accountNonLocked) {
         this.accountNonLocked = accountNonLocked;
     }
 
-    public void setCredentialsNonExpired(boolean credentialsNonExpired) {
+    public void setCredentialsNonExpired(Boolean credentialsNonExpired) {
         this.credentialsNonExpired = credentialsNonExpired;
     }
 
-    public void setEnabled(boolean enabled) {
+    public void setEnabled(Boolean enabled) {
         this.enabled = enabled;
     }
 
     public int getRole() {
-        return role;
+        return role != null ? role : 1;
     }
 
     public void setRole(int role) {

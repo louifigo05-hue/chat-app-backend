@@ -16,12 +16,21 @@ public class WsConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("/messenger", "/call").addInterceptors(handShakeInterceptor).setAllowedOrigins("*").withSockJS();
+        registry.addEndpoint("/messenger", "/call")
+                .addInterceptors(handShakeInterceptor)
+                .setAllowedOrigins("http://localhost:3000", "http://localhost:5173") // Use setAllowedOrigins instead
+                .withSockJS(); // Enable SockJS fallback
     }
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {
-        registry.enableSimpleBroker("/queue", "/topic");
+        // Enable a simple memory-based message broker to carry messages back to the client
+        registry.enableSimpleBroker("/topic", "/queue", "/user");
+
+        // Designate the "/app" prefix for messages that are bound for @MessageMapping methods
         registry.setApplicationDestinationPrefixes("/app");
+
+        // Prefix for user-specific messages
+        registry.setUserDestinationPrefix("/user");
     }
 }

@@ -142,4 +142,37 @@ public class UserService {
     public boolean existsByEmail(String email) {
         return userRepository.existsByEmail(email);
     }
+    public Integer getUserIdBySessionId(String sessionId) {
+        for (Map.Entry<Integer, String> entry : wsSessions.entrySet()) {
+            if (entry.getValue().equals(sessionId)) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Get all online users
+     */
+    public List<Integer> getOnlineUsers() {
+        return new ArrayList<>(wsSessions.keySet());
+    }
+
+    /**
+     * Check if user is online
+     */
+    public boolean isUserOnline(int userId) {
+        return wsSessions.containsKey(userId);
+    }
+
+    /**
+     * Send message to specific user via WebSocket
+     */
+    public void sendMessageToUser(int userId, Object message) {
+        String sessionId = wsSessions.get(userId);
+        if (sessionId != null) {
+            // You'll need SimpMessageSendingOperations injected for this
+            // messagingTemplate.convertAndSendToUser(sessionId, "/queue/messages", message);
+        }
+}
 }

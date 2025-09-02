@@ -1,4 +1,5 @@
 com\mercure\dto\UserDTO.class
+com\mercure\dto\UserRegistrationDTO.class
 com\mercure\entity\GroupUser.class
 com\mercure\repository\GroupUserJoinRepository.class
 com\mercure\entity\GroupRoleKey.class
@@ -7,11 +8,12 @@ com\mercure\config\HandShakeInterceptor.class
 com\mercure\config\WebSocketSecurityConfig.class
 com\mercure\dto\InputTransportDTO.class
 com\mercure\entity\MessageUserEntity.class
+com\mercure\config\WebConfig.class
 com\mercure\dto\LightUserDTO.class
 com\mercure\service\UserService.class
 com\mercure\mapper\GroupMapper.class
+com\mercure\config\JwtAuthFilter.class
 com\mercure\dto\WrapperMessageDTO.class
-com\mercure\config\JwtWebConfig.class
 com\mercure\model\MessageModel.class
 com\mercure\repository\UserSeenMessageRepository.class
 com\mercure\utils\DbInit.class
@@ -29,12 +31,14 @@ com\mercure\service\CustomUserDetailsService.class
 com\mercure\model\JwtResponseModel.class
 com\mercure\controller\ApiController.class
 com\mercure\utils\FileNameGenerator.class
+com\mercure\repository\GroupUserRepository.class
 com\mercure\config\SecurityConfig.class
 com\mercure\mapper\GroupUserMapper.class
 com\mercure\service\GroupUserJoinService.class
 com\mercure\config\WsConfig.class
 com\mercure\utils\TransportActionEnum.class
 com\mercure\dto\JwtDTO.class
+com\mercure\config\WebSocketEventListener.class
 com\mercure\dto\OutputTransportDTO.class
 com\mercure\model\UserModel.class
 com\mercure\repository\UserRepository.class

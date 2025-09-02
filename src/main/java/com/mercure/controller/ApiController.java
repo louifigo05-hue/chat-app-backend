@@ -167,7 +167,7 @@ public class ApiController {
      * @return a {@link ResponseEntity}
      * @throws ParseException if req is mal formed
      */
-    @PostMapping(value = "/user/register")
+    /*@PostMapping(value = "/user/register")
     public ResponseEntity<?> createUser(@RequestBody String data) throws ParseException {
         JSONParser jsonParser = new JSONParser();
         JSONObject json = (JSONObject) jsonParser.parse(data);
@@ -198,5 +198,5 @@ public class ApiController {
             log.error("Error while registering user : {}", e.getMessage());
         }
         return ResponseEntity.status(500).build();
-    }
+    }*/
 }
